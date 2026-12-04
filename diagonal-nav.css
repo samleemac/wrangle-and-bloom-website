@@ -1,0 +1,383 @@
+/* =============================================
+   DIAGONAL FULL-SCREEN NAV — preview (index-diagonal-nav.html)
+   The whole page tilts and slides down diagonally, and the
+   menu underneath sweeps in from the opposite corner.
+   ============================================= */
+.dnav-root {
+  --d-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --d-time: 1.05s;
+  --d-tilt: -7deg;
+  position: relative;
+  background: var(--h-ink);
+}
+
+/* ---------- The page that moves ---------- */
+.dpage {
+  position: relative;
+  z-index: 2;
+  background: var(--h-paper);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* While the menu is open (or moving) the page is frozen at its scroll spot */
+.dnav-root.is-frozen .dpage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.dnav-root.is-frozen .dpage__scroll {
+  transform: translate3d(0, calc(var(--d-y, 0) * -1px), 0);
+}
+
+.dpage {
+  transition: transform var(--d-time) var(--d-ease), border-radius var(--d-time) var(--d-ease);
+}
+
+.dnav-root.is-open .dpage {
+  transform: translate3d(12vw, 122vh, 0) rotate(var(--d-tilt));
+  border-radius: 18px;
+}
+
+/* ---------- Nav bar ---------- */
+.dnav__right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dnav__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 6px 10px 14px;
+  font: 500 0.8125rem/1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--h-ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.dnav__lines {
+  position: relative;
+  width: 28px;
+  height: 10px;
+}
+
+.dnav__lines i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.45s var(--d-ease, ease);
+}
+
+.dnav__lines i:first-child { top: 0; }
+.dnav__lines i:last-child { bottom: 0; left: 8px; }
+
+.dnav__btn:hover .dnav__lines i:first-child { transform: translateX(6px); }
+.dnav__btn:hover .dnav__lines i:last-child { transform: translateX(-8px); }
+
+@media (max-width: 600px) {
+  .dnav__cta { display: none; }
+}
+
+/* ---------- The menu underneath ---------- */
+.dmenu {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--h-ink);
+  color: var(--h-paper);
+  visibility: hidden;
+}
+
+.dnav-root.is-frozen .dmenu {
+  visibility: visible;
+}
+
+.dmenu__inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--container-padding, 24px);
+  max-width: var(--container-max, 1280px);
+  margin-inline: auto;
+  transform-origin: 100% 100%;
+  transform: translate3d(-12vw, -70vh, 0) rotate(var(--d-tilt));
+  opacity: 0.4;
+  transition: transform var(--d-time) var(--d-ease), opacity var(--d-time) var(--d-ease);
+}
+
+.dnav-root.is-open .dmenu__inner {
+  transform: none;
+  opacity: 1;
+}
+
+.dmenu__top {
+  height: 72px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dmenu__logo {
+  font-size: var(--fs-lg, 1.125rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--h-paper);
+}
+
+.dmenu__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 6px 10px 14px;
+  font: 500 0.8125rem/1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--h-paper);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.dmenu__x {
+  position: relative;
+  width: 22px;
+  height: 22px;
+}
+
+.dmenu__x::before,
+.dmenu__x::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.5s var(--d-ease);
+}
+
+.dmenu__x::before { transform: rotate(45deg); }
+.dmenu__x::after { transform: rotate(-45deg); }
+.dmenu__close:hover .dmenu__x::before { transform: rotate(135deg); }
+.dmenu__close:hover .dmenu__x::after { transform: rotate(45deg); }
+
+.dmenu__body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 6vw, 110px);
+  align-items: center;
+}
+
+/* Arch photo that changes with the hovered link */
+.dmenu__media {
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 380px);
+}
+
+.dmenu__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 58vh;
+  margin-inline: auto;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  background: #1c1916;
+}
+
+.dmenu__frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.12);
+  clip-path: inset(100% 0 0 0);
+  transition: opacity 0.6s var(--d-ease), transform 1.2s var(--d-ease), clip-path 0.8s var(--d-ease);
+}
+
+.dmenu__frame img.is-active {
+  opacity: 1;
+  transform: scale(1);
+  clip-path: inset(0 0 0 0);
+  z-index: 1;
+}
+
+.dmenu__caption {
+  margin-top: 14px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 231, 0.55);
+  text-align: center;
+}
+
+.dmenu__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dmenu__links li {
+  overflow: hidden;
+  border-top: 1px solid rgba(244, 239, 231, 0.12);
+}
+
+.dmenu__links li:last-child {
+  border-bottom: 1px solid rgba(244, 239, 231, 0.12);
+}
+
+.dmenu__links a {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(14px, 2vw, 28px);
+  padding: clamp(6px, 1.2vh, 14px) 0;
+  color: var(--h-paper);
+  transform: translate3d(-40px, 110%, 0) rotate(var(--d-tilt));
+  transform-origin: 0 100%;
+  transition: transform 0.9s var(--d-ease), color 0.3s ease;
+  transition-delay: 0s;
+}
+
+.dnav-root.is-open .dmenu__links a {
+  transform: none;
+  transition-delay: calc(0.28s + var(--i, 0) * 0.07s), 0s;
+}
+
+.dmenu__num {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: rgba(244, 239, 231, 0.45);
+  min-width: 2ch;
+}
+
+.dmenu__word {
+  font-family: var(--h-serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5.4vw, 4.8rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  transition: transform 0.5s var(--d-ease), color 0.3s ease;
+}
+
+.dmenu__word em {
+  font-style: italic;
+  color: #c9d8c8;
+}
+
+/* Dim the other links while one is hovered */
+.dmenu__links:hover a,
+.dmenu__links:focus-within a { color: rgba(244, 239, 231, 0.35); }
+.dmenu__links a:hover,
+.dmenu__links a:focus-visible { color: var(--h-paper); }
+.dmenu__links a:hover .dmenu__word,
+.dmenu__links a:focus-visible .dmenu__word { transform: translateX(14px); }
+
+.dmenu__offer {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(16px, 3vh, 32px);
+  padding: 10px 18px 10px 10px;
+  border: 1px solid rgba(244, 239, 231, 0.25);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--h-paper);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.8s var(--d-ease), background 0.3s ease;
+}
+
+.dnav-root.is-open .dmenu__offer {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.7s, 0.7s, 0s;
+}
+
+.dmenu__offer:hover { background: rgba(244, 239, 231, 0.08); }
+
+.dmenu__offer span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--h-green);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.dmenu__offer s { opacity: 0.5; }
+
+.dmenu__foot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding: 22px 0 28px;
+  font-size: 0.8125rem;
+  color: rgba(244, 239, 231, 0.6);
+}
+
+.dmenu__foot a { color: inherit; }
+.dmenu__foot a:hover { color: var(--h-paper); }
+.dmenu__foot span { margin-left: auto; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 820px) {
+  .dnav-root.is-open .dpage {
+    transform: translate3d(18vw, 112vh, 0) rotate(var(--d-tilt));
+  }
+
+  .dmenu__body {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 22px;
+  }
+
+  .dmenu__media {
+    width: 120px;
+    justify-self: start;
+  }
+
+  .dmenu__caption { display: none; }
+
+  .dmenu__word { font-size: clamp(2rem, 9vw, 2.8rem); }
+
+  .dmenu__foot span { margin-left: 0; }
+}
+
+@media (max-height: 640px) and (max-width: 820px) {
+  .dmenu__media { display: none; }
+}
+
+/* ---------- Reduced motion: a simple fade ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .dpage,
+  .dmenu__inner,
+  .dmenu__links a,
+  .dmenu__offer {
+    transition: opacity 0.3s ease !important;
+    transition-delay: 0s !important;
+    transform: none !important;
+  }
+
+  .dnav-root.is-open .dpage { opacity: 0; }
+}
+
+@media (max-width: 820px) {
+  .dmenu__offer { font-size: 0.8125rem; white-space: nowrap; }
+  .dmenu__offer span { font-size: 0.625rem; }
+}

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+  <title>Sara MacKinley-de Jong — Equine coaching, photography and projects</title>
+  <meta name="description" content="Equine coaching, photography and hands-on projects by Sara MacKinley-de Jong in Galicia, Spain. Start with a half-price taster session from €25.">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sara MacKinley-de Jong">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Sara MacKinley-de Jong — Equine coaching, photography and projects">
+  <meta property="og:description" content="Equine coaching, photography and hands-on projects by Sara MacKinley-de Jong in Galicia, Spain. Start with a half-price taster session from €25.">
+  <meta property="og:url" content="https://wrangle-and-bloom-website.vercel.app/">
+  <meta property="og:image" content="https://wrangle-and-bloom-website.vercel.app/og/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sara MacKinley-de Jong cheek to cheek with a horse">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Sara MacKinley-de Jong",
+    "alternateName": [
+      "Equine Freedomplicity",
+      "Wrangle & Bloom"
+    ],
+    "description": "Equine coaching, photography and hands-on projects in Galicia, Spain.",
+    "url": "https://wrangle-and-bloom-website.vercel.app/",
+    "image": "https://wrangle-and-bloom-website.vercel.app/og/home.jpg",
+    "logo": "https://wrangle-and-bloom-website.vercel.app/Logo/logo.png",
+    "email": "wrangleandbloom@gmail.com",
+    "telephone": "+34 711 273 322",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Xermade",
+      "addressRegion": "Galicia",
+      "addressCountry": "ES"
+    },
+    "areaServed": "Galicia, Spain",
+    "knowsLanguage": [
+      "en",
+      "nl",
+      "es",
+      "it"
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "Sara MacKinley-de Jong",
+      "url": "https://wrangle-and-bloom-website.vercel.app/about.html"
+    },
+    "makesOffer": [
+      {
+        "@type": "Offer",
+        "name": "Half-price taster session",
+        "price": "25",
+        "priceCurrency": "EUR",
+        "url": "https://wrangle-and-bloom-website.vercel.app/equine.html",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Equine Freedomplicity coaching"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Photography prints and commissions"
+        },
+        "url": "https://wrangle-and-bloom-website.vercel.app/photography.html"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Wrangle & Bloom projects"
+        },
+        "url": "https://wrangle-and-bloom-website.vercel.app/wrangle-and-bloom.html"
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <script src="vendor/swup.umd.js" defer></script>
+  <script src="site.js"></script>
+  <link rel="stylesheet" href="diagonal-nav.css">
+</head>
+<body class="home">
+<div id="swup">
+
+  <div class="dnav-root" id="dnavRoot">
+
+  <!-- Full-screen menu: sits behind the page; the page slides away diagonally to reveal it -->
+  <div class="dmenu" id="dmenu" aria-hidden="true" inert>
+    <div class="dmenu__inner">
+      <div class="dmenu__top">
+        <a href="index.html" class="dmenu__logo">Sara MacKinley-de Jong</a>
+        <button type="button" class="dmenu__close" id="dmenuClose">Close <span class="dmenu__x" aria-hidden="true"></span></button>
+      </div>
+      <div class="dmenu__body">
+        <figure class="dmenu__media" aria-hidden="true">
+          <div class="dmenu__frame">
+            <img src="Photos/sara_behind_the_lens.jpg" alt="" data-key="about" class="is-active">
+            <img src="equine/sara-horses.jpg" alt="" data-key="equine">
+            <img src="projects/vietnam-interview.png" alt="" data-key="wb">
+            <img src="vietnam.png" alt="" data-key="photo">
+            <img src="Photos/family_love.jpg" alt="" data-key="contact">
+          </div>
+          <figcaption class="dmenu__caption" data-caption>Behind the lens, Italy</figcaption>
+        </figure>
+        <nav class="dmenu__nav" aria-label="Main">
+          <ol class="dmenu__links">
+            <li><a href="about.html" data-key="about" data-caption="Behind the lens, Italy"><span class="dmenu__num">01</span><span class="dmenu__word">About me</span></a></li>
+            <li><a href="equine.html" data-key="equine" data-caption="With the herd, Galicia"><span class="dmenu__num">02</span><span class="dmenu__word">Equine <em>Freedomplicity</em></span></a></li>
+            <li><a href="wrangle-and-bloom.html" data-key="wb" data-caption="The riding school, Hanoi"><span class="dmenu__num">03</span><span class="dmenu__word">Wrangle &amp; Bloom</span></a></li>
+            <li><a href="photography.html" data-key="photo" data-caption="Terraces, Moc Chau"><span class="dmenu__num">04</span><span class="dmenu__word">Photography</span></a></li>
+            <li><a href="contact.html" data-key="contact" data-caption="Say hello"><span class="dmenu__num">05</span><span class="dmenu__word">Get in <em>touch</em></span></a></li>
+          </ol>
+          <a href="contact.html?service=taster" class="dmenu__offer"><span>Half price</span> Book a taster session, <strong>€25</strong> <s>€50</s></a>
+        </nav>
+      </div>
+      <div class="dmenu__foot">
+        <a href="mailto:wrangleandbloom@gmail.com">wrangleandbloom@gmail.com</a>
+        <a href="tel:+34711273322">+34 711 273 322</a>
+        <span>Galicia, Spain</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- The whole page: this is what tilts and slides down when the menu opens -->
+  <div class="dpage" id="dpage">
+
+  <nav class="nav dnav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Sara MacKinley-de Jong</a>
+      <div class="dnav__right">
+        <a href="contact.html" class="nav__cta dnav__cta">Get in touch</a>
+        <button type="button" class="dnav__btn" id="dmenuOpen" aria-expanded="false" aria-controls="dmenu">
+          <span class="dnav__label">Menu</span>
+          <span class="dnav__lines" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dpage__scroll" id="dpageScroll">
+
+  <main>
+
+    <!-- Hero -->
+    <header class="home-hero" id="hero">
+      <div class="home-hero__text">
+        <h1 class="home-hero__title reveal reveal--d1">Where the ideas can <em>flow</em> and I make them a reality.</h1>
+        <p class="home-hero__sub reveal reveal--d2">Equine coaching, photography, and hands-on projects by Sara MacKinley-de Jong.</p>
+        <div class="home-path reveal reveal--d3" id="homePath">
+          <p class="home-path__q" id="homePathQ">What brings you here?</p>
+          <div class="home-path__choices" role="group" aria-labelledby="homePathQ">
+            <button type="button" class="home-path__choice" data-path="coaching" aria-pressed="false" aria-controls="homePathPanel">
+              <span class="home-path__num">01</span> Confidence with horses
+            </button>
+            <button type="button" class="home-path__choice" data-path="photography" aria-pressed="false" aria-controls="homePathPanel">
+              <span class="home-path__num">02</span> Prints &amp; commissions
+            </button>
+            <button type="button" class="home-path__choice" data-path="project" aria-pressed="false" aria-controls="homePathPanel">
+              <span class="home-path__num">03</span> A project together
+            </button>
+          </div>
+
+          <div class="home-path__panel" id="homePathPanel" aria-live="polite">
+            <div class="home-path__answer" data-answer="coaching" hidden>
+              <p class="home-path__offer"><span class="home-path__tag">Half price</span> Start with a taster: <span class="home-path__price"><strong>€25</strong> <s>€50</s></span></p>
+              <p>Get to know me and the horses, talk through your goals, and see if Equine Freedomplicity is the right fit before you commit. New clients only.</p>
+              <div class="home-path__actions">
+                <a href="contact.html?service=taster" class="home-btn home-btn--solid">Book a half-price taster</a>
+                <a href="equine.html#efp-programs" class="home-link">See the programmes</a>
+              </div>
+            </div>
+            <div class="home-path__answer" data-answer="photography" hidden>
+              <p class="home-path__offer">Moc Chau, Italian cities, and the curiosity of animals.</p>
+              <p>Prints and downloads from the portfolio, or a commission shot for you.</p>
+              <div class="home-path__actions">
+                <a href="photography.html" class="home-btn home-btn--solid">View the portfolio</a>
+                <a href="contact.html?service=photography" class="home-link">Ask about a commission</a>
+              </div>
+            </div>
+            <div class="home-path__answer" data-answer="project" hidden>
+              <p class="home-path__offer">I set up the first riding school in Hanoi.</p>
+              <p>A sports horse breeding business across Italy and the UK came next, and something new is in the making. Where could you fit in?</p>
+              <div class="home-path__actions">
+                <a href="contact.html?service=project" class="home-btn home-btn--solid">Tell me your idea</a>
+                <a href="wrangle-and-bloom.html" class="home-link">See the projects</a>
+              </div>
+            </div>
+          </div>
+
+          <p class="home-path__aside">Just browsing? <a href="about.html">Get to know me</a> or <a href="mailto:wrangleandbloom@gmail.com">email me</a>.</p>
+        </div>
+      </div>
+      <figure class="home-hero__media reveal reveal--d2">
+        <div class="home-hero__frame home-arch">
+          <img src="Photos/sara_behind_the_lens.jpg" alt="Sara MacKinley-de Jong sitting on the edge of a fountain, checking a shot on her camera" data-scene="photography" class="is-active" loading="eager">
+          <img src="equine/sara-horses.jpg" alt="Sara with three horses grazing under a tree in a sunlit paddock" data-scene="coaching" loading="lazy">
+          <img src="projects/vietnam-interview.png" alt="Sara MacKinley-de Jong being interviewed beside a horse at the riding school in Hanoi" data-scene="project" loading="lazy">
+        </div>
+      </figure>
+    </header>
+
+    <!-- Session types ribbon -->
+    <div class="home-ribbon" aria-label="Session types">
+      <div class="home-ribbon__track">
+        <span>Elite Sports Coaching</span><span>Confidence Improvement</span><span>Anxiety Management</span><span>Corporate Team Building</span><span>Resilience Training</span><span>Education Development</span><span>Project Management</span><span>Photography</span>
+        <span aria-hidden="true">Elite Sports Coaching</span><span aria-hidden="true">Confidence Improvement</span><span aria-hidden="true">Anxiety Management</span><span aria-hidden="true">Corporate Team Building</span><span aria-hidden="true">Resilience Training</span><span aria-hidden="true">Education Development</span><span aria-hidden="true">Project Management</span><span aria-hidden="true">Photography</span>
+      </div>
+    </div>
+
+    <!-- What I do -->
+    <section class="home-section home-services">
+      <div class="home-container">
+        <p class="home-label reveal">What I do</p>
+        <div class="home-services__grid">
+          <a href="equine.html#efp-programs" class="home-service reveal">
+            <span class="home-service__num">01</span>
+            <h3 class="home-service__title">Equine Coaching</h3>
+            <p>Ridden and non-ridden sessions with horses to build confidence, manage anxiety, and improve your mental wellbeing.</p>
+            <span class="home-link">See the programmes</span>
+          </a>
+          <a href="photography.html" class="home-service reveal reveal--d1">
+            <span class="home-service__num">02</span>
+            <h3 class="home-service__title">Photography</h3>
+            <p>Moc Chau in Vietnam, the architecture of Italian cities, and animals. Prints, downloads and commissions.</p>
+            <span class="home-link">See my photography</span>
+          </a>
+          <a href="wrangle-and-bloom.html" class="home-service reveal reveal--d2">
+            <span class="home-service__num">03</span>
+            <h3 class="home-service__title">Wrangle &amp; Bloom</h3>
+            <p>A riding school in Hanoi, a sports horse breeding business across Italy and the UK, and something new in the making.</p>
+            <span class="home-link">See the projects</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wrangle & Bloom projects -->
+    <section class="home-section home-projects" id="projects">
+      <div class="home-container">
+        <p class="home-label reveal">Wrangle &amp; Bloom</p>
+        <h2 class="home-heading reveal reveal--d1">What I've built, and what's next</h2>
+        <div class="home-projects__grid">
+          <a href="vietnam-riding-school.html" class="home-project reveal">
+            <img src="projects/vietnam-interview.png" alt="Sara MacKinley-de Jong being interviewed beside a horse at the riding school in Hanoi" class="home-project__img home-arch" loading="lazy">
+            <h3 class="home-project__title">Riding School in Vietnam</h3>
+            <p>Set up the first horse riding school in Hanoi, Vietnam.</p>
+          </a>
+          <article class="home-project reveal reveal--d1">
+            <img src="projects/sports-horse-foal.jpg" alt="Bay foal with a white star standing in a green paddock" class="home-project__img home-arch" loading="lazy">
+            <h3 class="home-project__title">Sports Horse Breeding ITA x UK</h3>
+            <p>A sports horse breeding business based across Italy and the UK.</p>
+          </article>
+          <article class="home-project reveal reveal--d2">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80" alt="Coffee and dessert" class="home-project__img home-arch" loading="lazy">
+            <h3 class="home-project__title">Can you guess what's next?</h3>
+            <p>Something different... a <em>community</em> x <em>passion</em> project.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photography -->
+    <section class="home-photo" id="photography">
+      <img src="vietnam.png" alt="Terraced fields in Moc Chau, Vietnam" class="home-photo__img">
+      <div class="home-photo__card reveal">
+        <p class="home-label">Photography</p>
+        <h2 class="home-heading">See the world through my lens</h2>
+        <p>Vietnam, Italy and the curiosity of animals. Prints and downloads available.</p>
+        <a href="photography.html" class="home-btn home-btn--solid">View the portfolio</a>
+      </div>
+    </section>
+
+    <!-- In their words: each quote opens on a line lifted from it, and leads to the matching next step.
+         To add one, copy a <figure> and a tab, and bump the numbers. -->
+    <section class="home-voices" id="voices" aria-labelledby="voicesLabel">
+      <div class="home-container">
+        <div class="home-voices__top reveal">
+          <p class="home-label" id="voicesLabel">In their words</p>
+          <p class="home-voices__count" aria-hidden="true"><span data-voice-count>01</span> / 02</p>
+        </div>
+
+        <div class="home-voices__tabs reveal" role="tablist" aria-label="Choose a testimonial">
+          <button type="button" class="home-voices__tab" role="tab" id="voiceTab1" aria-controls="voice1" aria-selected="true">
+            <span class="home-voices__bar" aria-hidden="true"><i></i></span>
+            <span class="home-voices__num" aria-hidden="true">01</span>
+            <span class="home-voices__who">Faye Ranch</span>
+            <span class="home-voices__about">On the Hanoi riding school</span>
+          </button>
+          <button type="button" class="home-voices__tab" role="tab" id="voiceTab2" aria-controls="voice2" aria-selected="false" tabindex="-1">
+            <span class="home-voices__bar" aria-hidden="true"><i></i></span>
+            <span class="home-voices__num" aria-hidden="true">02</span>
+            <span class="home-voices__who">Jane Mason</span>
+            <span class="home-voices__about">On confidence in the saddle</span>
+          </button>
+        </div>
+
+        <div class="home-voices__stage reveal reveal--d1">
+          <figure class="home-voices__slide is-active" id="voice1" role="tabpanel" aria-labelledby="voiceTab1" data-duration="10000">
+            <p class="home-voices__pull" aria-hidden="true">A breath of <em>fresh air.</em></p>
+            <div class="home-voices__body">
+              <blockquote>
+                <p>&ldquo;Sara is brilliant, watching her train staff to take over from her once the riding school had been set up was a breath of fresh air.&rdquo;</p>
+              </blockquote>
+              <figcaption class="home-voices__by">
+                <span class="home-voices__mono" aria-hidden="true">FR</span>
+                <span><strong>Faye Ranch</strong>Hoof Care Professional</span>
+              </figcaption>
+              <a class="home-voices__cta" href="vietnam-riding-school.html">Read the Hanoi story <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </figure>
+
+          <figure class="home-voices__slide" id="voice2" role="tabpanel" aria-labelledby="voiceTab2" data-duration="18000">
+            <p class="home-voices__pull" aria-hidden="true">I am now really <em>enjoying life</em> and riding.</p>
+            <div class="home-voices__body">
+              <blockquote>
+                <p>&ldquo;I now understand that I was at a very low place for a variety of reasons. I knew I loved horses and riding but my confidence, as in life, had evaporated. Sara recognised this and because of her skills I am now really enjoying life and riding. I attempt and sometimes achieve that which I would never have dreamt before meeting Sara. Sara is amazing &#129392;&rdquo;</p>
+              </blockquote>
+              <figcaption class="home-voices__by">
+                <span class="home-voices__mono" aria-hidden="true">JM</span>
+                <span><strong>Jane Mason</strong></span>
+              </figcaption>
+              <a class="home-voices__cta" href="contact.html?service=taster">Book a half-price taster <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="home-section home-contact" id="contact">
+      <div class="home-container">
+        <p class="home-label reveal">Has inspiration hit?</p>
+        <a href="mailto:wrangleandbloom@gmail.com" class="home-contact__email reveal reveal--d1">wrangleandbloom@gmail.com</a>
+        <a href="tel:+34711273322" class="home-contact__phone reveal reveal--d2">+34 711 273 322</a>
+        <a href="contact.html" class="home-btn home-btn--solid home-contact__cta reveal reveal--d3">Send a message</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+
+        <div class="footer__brand">
+          <div class="footer__logo-block">
+            <img src="Logo/logo.png" alt="Wrangle &amp; Bloom Creative Studio" class="footer__logo-img">
+          </div>
+          <div class="footer__socials">
+            <a href="#" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" aria-label="YouTube">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 100 12.324 6.162 6.162 0 100-12.324zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405a1.441 1.441 0 11-2.882 0 1.441 1.441 0 012.882 0z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__col-title">About me</h4>
+          <ul class="footer__col-links">
+            <li><a href="about.html">Context</a></li>
+            <li><a href="about.html">My Vision</a></li>
+            <li><a href="sara-de-jong-cv-2026.pdf" download="Sara MacKinley-de Jong CV 2026.pdf">Download CV</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__col-title">Wrangle &amp; Bloom</h4>
+          <ul class="footer__col-links">
+            <li><a href="wrangle-and-bloom.html#done">What have I done</a></li>
+            <li><a href="wrangle-and-bloom.html#next">What's in the making</a></li>
+            <li><a href="wrangle-and-bloom.html#fit">Where could you fit in</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__col-title">Photography</h4>
+          <ul class="footer__col-links">
+            <li><a href="photography.html">Portfolio</a></li>
+            <li><a href="#">Terms and Conditions</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+  </div><!-- /.dpage__scroll -->
+  </div><!-- /.dpage -->
+  </div><!-- /.dnav-root -->
+  <script src="diagonal-nav.js"></script>
+
+  <script>
+    (() => {
+
+    // Hero path chooser: each answer swaps the arch photo and opens the matching next step.
+    // A link like index.html?for=coaching opens straight onto that path.
+    const homePath = document.getElementById('homePath');
+    const pathChoices = homePath.querySelectorAll('.home-path__choice');
+    const pathAnswers = homePath.querySelectorAll('.home-path__answer');
+    const heroScenes = document.querySelectorAll('.home-hero__frame img');
+
+    function choosePath(path) {
+      pathChoices.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.path === path)));
+      pathAnswers.forEach(answer => { answer.hidden = answer.dataset.answer !== path; });
+      heroScenes.forEach(img => img.classList.toggle('is-active', img.dataset.scene === path));
+      homePath.classList.add('home-path--open');
+    }
+
+    const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    pathChoices.forEach(btn => btn.addEventListener('click', () => {
+      choosePath(btn.dataset.path);
+      // Once the panel has opened, make sure its call to action is on screen.
+      setTimeout(() => {
+        const actions = homePath.querySelector('.home-path__answer:not([hidden]) .home-path__actions');
+        if (actions && actions.getBoundingClientRect().bottom > innerHeight - 16) {
+          actions.scrollIntoView({ behavior: calmMotion ? 'auto' : 'smooth', block: 'end' });
+        }
+      }, 450);
+    }));
+
+    const startPath = new URLSearchParams(location.search).get('for');
+    if (startPath && homePath.querySelector(`[data-path="${CSS.escape(startPath)}"]`)) choosePath(startPath);
+
+    // In their words: tabs, a gentle auto-advance while the section is on screen, and swipe.
+    const voices = document.getElementById('voices');
+    if (voices) {
+      const voiceTabs = [...voices.querySelectorAll('.home-voices__tab')];
+      const voiceSlides = [...voices.querySelectorAll('.home-voices__slide')];
+      const voiceCount = voices.querySelector('[data-voice-count]');
+      const voiceStage = voices.querySelector('.home-voices__stage');
+      let voiceIndex = 0, voiceTimer = null, voiceAuto = !calmMotion, voiceSeen = false, voiceHeld = false;
+
+      function playVoice() {
+        clearTimeout(voiceTimer);
+        voices.classList.remove('is-playing');
+        if (!voiceAuto || !voiceSeen || voiceHeld) return;
+        const wait = Number(voiceSlides[voiceIndex].dataset.duration) || 10000;
+        voices.style.setProperty('--voice-time', `${wait}ms`);
+        void voices.offsetWidth;
+        voices.classList.add('is-playing');
+        voiceTimer = setTimeout(() => showVoice(voiceIndex + 1), wait);
+      }
+
+      function showVoice(next, byHand) {
+        voiceIndex = (next + voiceSlides.length) % voiceSlides.length;
+        voiceSlides.forEach((slide, n) => slide.classList.toggle('is-active', n === voiceIndex));
+        voiceTabs.forEach((tab, n) => {
+          tab.setAttribute('aria-selected', String(n === voiceIndex));
+          tab.tabIndex = n === voiceIndex ? 0 : -1;
+        });
+        voiceCount.textContent = String(voiceIndex + 1).padStart(2, '0');
+        if (byHand) {
+          // Once someone picks a quote themselves, stop moving it under them
+          voiceAuto = false;
+          voiceStage.setAttribute('aria-live', 'polite');
+        }
+        playVoice();
+      }
+
+      voiceTabs.forEach((tab, n) => {
+        tab.addEventListener('click', () => showVoice(n, true));
+        tab.addEventListener('keydown', (e) => {
+          const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          showVoice(voiceIndex + step, true);
+          voiceTabs[voiceIndex].focus();
+        });
+      });
+
+      const holdVoice = (held) => { voiceHeld = held; playVoice(); };
+      voiceStage.addEventListener('mouseenter', () => holdVoice(true));
+      voiceStage.addEventListener('mouseleave', () => holdVoice(false));
+      voiceStage.addEventListener('focusin', () => holdVoice(true));
+      voiceStage.addEventListener('focusout', () => holdVoice(false));
+
+      let voiceTouchX = null;
+      voiceStage.addEventListener('touchstart', (e) => { voiceTouchX = e.changedTouches[0].clientX; }, { passive: true });
+      voiceStage.addEventListener('touchend', (e) => {
+        if (voiceTouchX === null) return;
+        const travel = e.changedTouches[0].clientX - voiceTouchX;
+        voiceTouchX = null;
+        if (Math.abs(travel) < 40) return;
+        showVoice(voiceIndex + (travel < 0 ? 1 : -1), true);
+      }, { passive: true });
+
+      new IntersectionObserver(([entry]) => {
+        voiceSeen = entry.isIntersecting;
+        playVoice();
+      }, { threshold: 0.35 }).observe(voices);
+
+      voices.classList.add('is-ready');
+      // Page transitions keep this window alive: stop the auto-advance when the page leaves
+      WB.onLeave(() => { voiceAuto = false; clearTimeout(voiceTimer); });
+    }
+    })();
+  </script>
+
+</div>
+
+</body>
+</html>
