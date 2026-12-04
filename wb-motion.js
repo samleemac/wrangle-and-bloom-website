@@ -24,8 +24,7 @@
 
   var splits = [];
   var tweens = [];
-  // Arriving through a page transition: wait for the curtain to lift first
-  var arrive = window.WB && WB.arriving ? 0.55 : 0.15;
+  var arrive = 0.15;
 
   /* ---------- Lenis smooth scroll (mouse and trackpad only) ----------
      Touch scrolling is already smooth and Lenis leaves it native anyway,
@@ -44,6 +43,7 @@
     });
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
+    if (window.WB) WB.lenis = lenis; // the menu pauses it while open
   }
 
   /* ---------- Headlines: lines rise out of a mask ---------- */
@@ -129,6 +129,7 @@
     if (lenis) {
       gsap.ticker.remove(raf);
       lenis.destroy();
+      if (window.WB) WB.lenis = null;
     }
   });
 })();

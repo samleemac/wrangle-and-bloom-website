@@ -13,7 +13,7 @@ The live look is the editorial homepage. Do not replace it with the older black-
 - Cream navigation and footer on every editorial page
 - Styles live in `home.css`, applied with `class="home"` on `body`
 - Nav name: Sara MacKinley-de Jong
-- Menu: About me, Equine Freedomplicity, Wrangle & Bloom, Photography. Get in touch opens `contact.html`, which sends enquiries to `wrangleandbloom@gmail.com`
+- Menu: About me, Equine Freedomplicity, Wrangle & Bloom, Photography, Get in touch (see Navigation). Get in touch opens `contact.html`, which sends enquiries to `wrangleandbloom@gmail.com`
 
 ## What stays separate
 
@@ -23,17 +23,21 @@ The live look is the editorial homepage. Do not replace it with the older black-
 
 Fetch and pull the latest `origin/main` first. Read `home.css` and `index.html` on that commit before editing layout. If someone points at a preview URL, find the commit it was built from before touching the design.
 
+## Navigation
+
+Every editorial page uses the diagonal full-screen menu. The nav bar shows the name, a Get in touch pill and a Menu button. Opening the menu freezes the page where it is, tilts it and slides it off diagonally, and the dark menu underneath sweeps in from the top left: big serif links, an arch photo that changes with the hovered link, the half-price taster pill, and email, phone and "Galicia, Spain" along the bottom.
+
+- Markup: each page body is `<div class="dnav-root" id="dnavRoot">` holding `.dmenu` (the menu) and `.dpage` (the nav bar plus `.dpage__scroll`, which wraps everything else). Keep that structure on new pages; copy it from an existing page and set `aria-current="page"` on the matching menu link.
+- Styles: `diagonal-nav.css`, loaded after `home.css`. Behaviour: `site.js`.
+- `photography.html` keeps its own nav.
+
 ## Page transitions and scripts
 
-Every editorial page loads `site.js` in the head and wraps its body in `<div id="swup">`. swup swaps that container between pages behind a green arch curtain, so the window is never reloaded.
+Pages load normally. The browser's own view transition in `styles.css` fades between them. There is no swup and no curtain.
 
-- Shared nav, scrolled-nav and `.reveal` code lives in `site.js`. Do not copy it back into pages.
-- Page scripts inside `#swup` run again on every visit. Wrap inline code in `(() => { ... })();`. Anything that keeps running (window listeners, timers, `requestAnimationFrame` loops) must stop in `WB.onLeave(fn)`.
-- Libraries load once: mark them `data-once`.
-- The curtain's styles live in `site.js`, not `home.css`, so a stylesheet swap can never unstyle it. During a swap, stylesheets both pages share are left exactly where they are: moving a `<link>` makes the browser fetch it again and drop its styles for a few frames.
-- `photography.html` is left out: links to it, downloads, new-tab links and files load normally.
-- Phones and tablets (touch, or screens up to 820px) skip swup and Lenis. They load pages normally, and the browser's own view transition in `styles.css` fades them. Keep that media query in step with `handheld` in `site.js`.
-- Wrangle & Bloom only: Lenis smooth scroll and GSAP (ScrollTrigger, SplitText) in `wb-motion.js`, parallax in `parallax.js`. Libraries are kept in `vendor/`.
+- Shared menu, scrolled-nav and `.reveal` code lives in `site.js`, loaded in the head of every editorial page. Do not copy it into pages.
+- Page scripts can still register clean-ups with `WB.onLeave(fn)`.
+- Wrangle & Bloom only: Lenis smooth scroll and GSAP (ScrollTrigger, SplitText) in `wb-motion.js`, parallax in `parallax.js`. Libraries are kept in `vendor/`. `wb-motion.js` hands its Lenis instance to `WB.lenis` so the menu can pause it.
 
 ## Search and sharing
 

@@ -23,32 +23,66 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="home.css">
-  <script src="vendor/swup.umd.js" defer></script>
+  <link rel="stylesheet" href="diagonal-nav.css">
   <script src="site.js"></script>
 </head>
 <body class="home">
-<div id="swup">
+<div class="dnav-root" id="dnavRoot">
 
-  <!-- Navigation -->
-  <nav class="nav" id="nav">
+  <!-- Full-screen menu: sits behind the page; the page tilts and slides away diagonally to reveal it (site.js) -->
+  <div class="dmenu" id="dmenu" aria-hidden="true" inert>
+    <div class="dmenu__inner">
+      <div class="dmenu__top">
+        <a href="index.html" class="dmenu__logo">Sara MacKinley-de Jong</a>
+        <button type="button" class="dmenu__close" id="dmenuClose">Close <span class="dmenu__x" aria-hidden="true"></span></button>
+      </div>
+      <div class="dmenu__body">
+        <figure class="dmenu__media" aria-hidden="true">
+          <div class="dmenu__frame">
+            <img src="Photos/sara_behind_the_lens.jpg" alt="" data-key="about" loading="lazy">
+            <img src="equine/sara-horses.jpg" alt="" data-key="equine" loading="lazy">
+            <img src="projects/vietnam-interview.png" alt="" data-key="wb" loading="lazy">
+            <img src="vietnam.png" alt="" data-key="photo" loading="lazy">
+            <img src="Photos/family_love.jpg" alt="" data-key="contact" class="is-active">
+          </div>
+          <figcaption class="dmenu__caption" data-caption>Say hello</figcaption>
+        </figure>
+        <nav class="dmenu__nav" aria-label="Main">
+          <ol class="dmenu__links">
+            <li><a href="about.html" data-key="about" data-caption="Behind the lens, Italy"><span class="dmenu__num">01</span><span class="dmenu__word">About me</span></a></li>
+            <li><a href="equine.html" data-key="equine" data-caption="With the herd, Galicia"><span class="dmenu__num">02</span><span class="dmenu__word">Equine <em>Freedomplicity</em></span></a></li>
+            <li><a href="wrangle-and-bloom.html" data-key="wb" data-caption="The riding school, Hanoi"><span class="dmenu__num">03</span><span class="dmenu__word">Wrangle &amp; Bloom</span></a></li>
+            <li><a href="photography.html" data-key="photo" data-caption="Terraces, Moc Chau"><span class="dmenu__num">04</span><span class="dmenu__word">Photography</span></a></li>
+            <li><a href="contact.html" data-key="contact" data-caption="Say hello" aria-current="page"><span class="dmenu__num">05</span><span class="dmenu__word">Get in <em>touch</em></span></a></li>
+          </ol>
+          <a href="contact.html?service=taster" class="dmenu__offer"><span>Half price</span> Book a taster session, <strong>€25</strong> <s>€50</s></a>
+        </nav>
+      </div>
+      <div class="dmenu__foot">
+        <a href="mailto:wrangleandbloom@gmail.com">wrangleandbloom@gmail.com</a>
+        <a href="tel:+34711273322">+34 711 273 322</a>
+        <span>Galicia, Spain</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- The whole page: this is what tilts and slides down when the menu opens -->
+  <div class="dpage" id="dpage">
+
+  <nav class="nav dnav" id="nav">
     <div class="nav__inner">
       <a href="index.html" class="nav__logo">Sara MacKinley-de Jong</a>
-      <button class="nav__toggle" aria-label="Toggle menu" id="navToggle">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div class="nav__right" id="navMenu">
-        <ul class="nav__links">
-          <li><a href="about.html">About me</a></li>
-          <li><a href="equine.html">Equine Freedomplicity</a></li>
-          <li><a href="wrangle-and-bloom.html">Wrangle &amp; Bloom</a></li>
-          <li><a href="photography.html">Photography</a></li>
-        </ul>
-        <a href="contact.html" class="nav__cta" aria-current="page">Get in touch</a>
+      <div class="dnav__right">
+        <a href="contact.html" class="nav__cta dnav__cta" aria-current="page">Get in touch</a>
+        <button type="button" class="dnav__btn" id="dmenuOpen" aria-expanded="false" aria-controls="dmenu">
+          <span class="dnav__label">Menu</span>
+          <span class="dnav__lines" aria-hidden="true"><i></i><i></i></span>
+        </button>
       </div>
     </div>
   </nav>
+
+  <div class="dpage__scroll">
 
   <main class="contact-page">
     <div class="contact-board">
@@ -474,7 +508,9 @@
     })();
   </script>
 
-</div>
+</div><!-- /.dpage__scroll -->
+  </div><!-- /.dpage -->
+</div><!-- /.dnav-root -->
 
 </body>
 </html>

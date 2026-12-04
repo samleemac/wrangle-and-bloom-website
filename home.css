@@ -3136,14 +3136,6 @@ a.home-project {
   }
 }
 
-/* Page transitions: the curtain styles live in site.js so a stylesheet swap can never unstyle it */
-
-/* Focus moves to the new page after a transition; no ring on the page itself */
-#swup main:focus,
-#swup:focus {
-  outline: none;
-}
-
 /* ---------- Wrangle & Bloom motion (wb-motion.js) ---------- */
 html.lenis,
 html.lenis body {

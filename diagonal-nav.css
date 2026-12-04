@@ -1,8 +1,13 @@
 /* =============================================
-   DIAGONAL FULL-SCREEN NAV — preview (index-diagonal-nav.html)
-   The whole page tilts and slides down diagonally, and the
-   menu underneath sweeps in from the opposite corner.
+   DIAGONAL FULL-SCREEN NAV — every editorial page
+   The whole page (.dpage) tilts and slides down diagonally, and
+   the menu underneath (.dmenu) sweeps in from the opposite corner.
+   Behaviour lives in site.js. photography.html keeps its own nav.
    ============================================= */
+html.dnav-lock {
+  overflow: hidden;
+}
+
 .dnav-root {
   --d-ease: cubic-bezier(0.76, 0, 0.24, 1);
   --d-time: 1.05s;
@@ -17,7 +22,7 @@
   z-index: 2;
   background: var(--h-paper);
   transform-origin: 0 0;
-  will-change: transform;
+  /* No will-change or transform at rest: either would stop the fixed nav from staying put */
 }
 
 /* While the menu is open (or moving) the page is frozen at its scroll spot */
@@ -25,6 +30,7 @@
   position: fixed;
   inset: 0;
   overflow: hidden;
+  will-change: transform;
   box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.45);
 }
 
