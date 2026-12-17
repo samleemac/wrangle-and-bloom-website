@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+  <title>Photography — Sara MacKinley-de Jong</title>
+  <meta name="description" content="Photography by Sara MacKinley-de Jong: albums from Vietnam and Italy, single photos as prints or downloads, and commissions.">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sara MacKinley-de Jong">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Photography — Sara MacKinley-de Jong">
+  <meta property="og:description" content="Photography by Sara MacKinley-de Jong: albums from Vietnam and Italy, single photos as prints or downloads, and commissions.">
+  <meta property="og:url" content="https://wrangle-and-bloom-website.vercel.app/photography.html">
+  <meta property="og:image" content="https://wrangle-and-bloom-website.vercel.app/og/photography.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sara MacKinley-de Jong with her camera by a fountain">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Featured photo — preload so it's ready by the reveal -->
+  <link rel="preload" as="image" href="Photos/sara_behind_the_lens.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="photography.css">
+  <link rel="stylesheet" href="viewfinder.css">
+</head>
+<body class="vf-page photo-page">
+
+  <!-- Navigation (overlaid on the viewfinder) -->
+  <nav class="nav nav--hero" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Sara MacKinley-de Jong</a>
+      <button class="nav__toggle" aria-label="Toggle menu" id="navToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav__right" id="navMenu">
+        <ul class="nav__links">
+          <li><a href="about.html">About me</a></li>
+          <li><a href="equine.html">Equine Freedomplicity</a></li>
+          <li><a href="wrangle-and-bloom.html">Wrangle &amp; Bloom</a></li>
+          <li><a href="photography.html" class="nav__links--active">Photography</a></li>
+        </ul>
+        <a href="contact.html" class="nav__cta nav__cta--ghost js-contact-trigger">Get in touch</a>
+      </div>
+    </div>
+  </nav>
+
+  <!--
+    Photography hero: viewfinder
+    ----------------------------
+    Scroll drives a single timeline (see viewfinder.js):
+      camera → zoom into the eyepiece → focus pulls sharp → shutter fires → frame opens → CTAs.
+    To swap the featured photo, replace `Photos/sara_behind_the_lens.jpg` in the four
+    places it's used on this page (preload, backdrop, eyepiece, full photo). The eyepiece
+    <image> and `.vf__photo { object-position }` are framed for this 3:4 portrait.
+  -->
+  <section class="vf" id="viewfinder" aria-label="Portrait of Sara MacKinley-de Jong, seen through the camera viewfinder">
+    <div class="vf__stage" id="vfStage">
+
+      <!-- The scene the camera is pointed at, thrown out of focus -->
+      <div class="vf__backdrop" aria-hidden="true">
+        <img
+          src="Photos/sara_behind_the_lens.jpg"
+          alt=""
+          class="vf__backdrop-img"
+          loading="eager"
+        >
+      </div>
+      <div class="vf__vignette" aria-hidden="true"></div>
+
+      <!-- Camera (back view, DSLR) -->
+      <div class="vf__camera-box" aria-hidden="true">
+        <svg class="vf__camera" id="vfCamera" viewBox="90 80 1020 700" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <defs>
+            <linearGradient id="camBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3b3b3e"/>
+              <stop offset="0.06" stop-color="#252527"/>
+              <stop offset="0.55" stop-color="#171718"/>
+              <stop offset="1" stop-color="#0b0b0c"/>
+            </linearGradient>
+            <linearGradient id="camSheen" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#000" stop-opacity="0.55"/>
+              <stop offset="0.08" stop-color="#000" stop-opacity="0"/>
+              <stop offset="0.45" stop-color="#fff" stop-opacity="0.035"/>
+              <stop offset="0.9" stop-color="#000" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000" stop-opacity="0.6"/>
+            </linearGradient>
+            <linearGradient id="camPrism" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#46464a"/>
+              <stop offset="0.12" stop-color="#2a2a2d"/>
+              <stop offset="1" stop-color="#18181a"/>
+            </linearGradient>
+            <linearGradient id="camRubber" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#29292b"/>
+              <stop offset="0.5" stop-color="#151516"/>
+              <stop offset="1" stop-color="#0c0c0d"/>
+            </linearGradient>
+            <linearGradient id="camButton" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3a3a3d"/>
+              <stop offset="0.5" stop-color="#202022"/>
+              <stop offset="1" stop-color="#121213"/>
+            </linearGradient>
+            <radialGradient id="camRing" cx="0.5" cy="0.35" r="0.65">
+              <stop offset="0" stop-color="#3a3a3d"/>
+              <stop offset="0.7" stop-color="#1b1b1d"/>
+              <stop offset="1" stop-color="#0d0d0e"/>
+            </radialGradient>
+            <linearGradient id="camCylinder" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#000" stop-opacity="0.75"/>
+              <stop offset="0.35" stop-color="#fff" stop-opacity="0.12"/>
+              <stop offset="0.5" stop-color="#fff" stop-opacity="0.18"/>
+              <stop offset="0.65" stop-color="#fff" stop-opacity="0.08"/>
+              <stop offset="1" stop-color="#000" stop-opacity="0.8"/>
+            </linearGradient>
+            <linearGradient id="camMetal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9a9a9e"/>
+              <stop offset="0.5" stop-color="#5b5b60"/>
+              <stop offset="1" stop-color="#2d2d30"/>
+            </linearGradient>
+            <radialGradient id="camGlass" cx="0.45" cy="0.4" r="0.75">
+              <stop offset="0" stop-color="#0d1624"/>
+              <stop offset="0.6" stop-color="#05080e"/>
+              <stop offset="1" stop-color="#000"/>
+            </radialGradient>
+            <linearGradient id="camGlare" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.16"/>
+              <stop offset="0.45" stop-color="#fff" stop-opacity="0.04"/>
+              <stop offset="0.46" stop-color="#fff" stop-opacity="0"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="camLcd" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0e1520"/>
+              <stop offset="1" stop-color="#05080c"/>
+            </linearGradient>
+            <pattern id="camKnurl" patternUnits="userSpaceOnUse" width="6" height="10">
+              <rect width="6" height="10" fill="#1d1d1f"/>
+              <rect width="2.2" height="10" fill="#3c3c40"/>
+            </pattern>
+            <pattern id="camGrain" patternUnits="userSpaceOnUse" width="64" height="64">
+              <image href="camera-grain.png" width="64" height="64"/>
+            </pattern>
+            <clipPath id="camBodyClip">
+              <path d="M160 250 L420 250 C440 250 450 240 455 225 L478 128 C481 116 490 108 503 108 L617 108 C630 108 639 116 642 128 L665 225 C670 240 680 250 700 250 L1030 250 C1065 250 1088 272 1090 305 L1092 660 C1092 700 1065 726 1025 726 L175 726 C135 726 110 700 110 660 L110 300 C110 270 130 250 160 250 Z"/>
+            </clipPath>
+            <clipPath id="camTargetClip">
+              <rect x="527" y="189" width="66" height="44" rx="2"/>
+            </clipPath>
+            <filter id="camSoft" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="0.85"/>
+            </filter>
+            <filter id="camShadow" x="-20%" y="-200%" width="140%" height="500%">
+              <feGaussianBlur stdDeviation="16"/>
+            </filter>
+          </defs>
+
+          <!-- Camera: photoreal back view (Higgsfield, Nano Banana 3) -->
+          <image href="camera-higgsfield.webp" x="29.6" y="31.2" width="1141.0" height="760.7" preserveAspectRatio="none"/>
+
+          <!-- Shutter release (top-right shoulder) — click to auto-play -->
+          <g class="vf__release js-vf-autoplay" id="vfRelease">
+            <ellipse class="vf__release-pulse" cx="828.2" cy="226.2" rx="34" ry="14" fill="none" stroke="#fff" stroke-width="2.5"/>
+            <rect x="758.2" y="186.2" width="140" height="80" fill="transparent"/>
+          </g>
+
+          <!-- Eyepiece view, scaled onto the photo's finder glass -->
+          <g transform="translate(-8.47 78.72) scale(0.9231)">
+          <!-- The view through the finder: grows into the full viewfinder as you scroll in -->
+          <g class="vf__eyepiece-view" clip-path="url(#camTargetClip)">
+            <image
+              href="Photos/sara_behind_the_lens.jpg"
+              x="525" y="175" width="70" height="93.33"
+              preserveAspectRatio="none"
+              filter="url(#camSoft)"
+            />
+            <rect class="vf__eyepiece-shade" x="527" y="189" width="66" height="44" rx="2" fill="#000"/>
+          </g>
+          <rect id="vfTarget" x="527" y="189" width="66" height="44" fill="none"/>
+          <path class="vf__eyepiece-glare" d="M510 186 C510 180 514 177 520 177 L600 177 L546 245 L518 245 C512 245 509 241 509 236 Z" fill="url(#camGlare)"/>
+          </g>
+
+          <!-- Info display, lit on the photo's rear screen -->
+          <g transform="translate(84.41 140.46) scale(0.8211)" opacity="0.94">
+          <rect x="262" y="316" width="498" height="342" rx="4" fill="url(#camLcd)"/>
+          <g font-family="Inter, Helvetica Neue, Arial, sans-serif" fill="#f2f2f4">
+            <text x="290" y="376" font-size="46" font-weight="700">P</text>
+            <text x="352" y="374" font-size="36" font-weight="600">1/250</text>
+            <text x="495" y="374" font-size="36" font-weight="600"><tspan font-size="22">F</tspan>8</text>
+            <text x="580" y="352" font-size="14" font-weight="500" fill="#8c9aa8">ISO</text>
+            <text x="580" y="376" font-size="26" font-weight="600">100</text>
+            <text x="672" y="352" font-size="13" font-weight="500" fill="#8c9aa8">ISO AUTO</text>
+            <!-- Exposure meter -->
+            <g stroke="#c8d0d8" stroke-width="2">
+              <path d="M300 420 L560 420"/>
+              <path d="M300 412 L300 428 M332 416 L332 424 M365 416 L365 424 M397 416 L397 424 M430 408 L430 432 M462 416 L462 424 M495 416 L495 424 M527 416 L527 424 M560 412 L560 428"/>
+            </g>
+            <text x="286" y="426" font-size="16" fill="#c8d0d8">+</text>
+            <text x="566" y="426" font-size="16" fill="#c8d0d8">−</text>
+            <path d="M424 438 L430 446 L436 438 Z" fill="#f2f2f4"/>
+            <!-- Setting tiles -->
+            <g font-size="15" font-weight="600" text-anchor="middle">
+              <rect x="288" y="470" width="80" height="44" rx="5" fill="#1a2533"/><text x="328" y="498">AF-S</text>
+              <rect x="378" y="470" width="80" height="44" rx="5" fill="#1a2533"/><text x="418" y="498">[ ● ]</text>
+              <rect x="468" y="470" width="80" height="44" rx="5" fill="#1a2533"/><text x="508" y="498">WB A</text>
+              <rect x="558" y="470" width="80" height="44" rx="5" fill="#1a2533"/><text x="598" y="498">RAW</text>
+              <rect x="648" y="470" width="80" height="44" rx="5" fill="#1a2533"/><text x="688" y="498">FX</text>
+              <rect x="288" y="524" width="80" height="44" rx="5" fill="#1a2533"/><text x="328" y="552">SD</text>
+              <rect x="378" y="524" width="80" height="44" rx="5" fill="#1a2533"/><text x="418" y="552">ADL</text>
+              <rect x="468" y="524" width="80" height="44" rx="5" fill="#1a2533"/><text x="508" y="552">NORM</text>
+              <rect x="558" y="524" width="80" height="44" rx="5" fill="#1a2533"/><text x="598" y="552">sRGB</text>
+              <rect x="648" y="524" width="80" height="44" rx="5" fill="#1a2533"/><text x="688" y="552">S</text>
+            </g>
+            <!-- Battery + frames remaining -->
+            <rect x="290" y="614" width="34" height="16" rx="2" fill="none" stroke="#f2f2f4" stroke-width="2"/>
+            <rect x="324" y="619" width="3" height="6" fill="#f2f2f4"/>
+            <rect x="293" y="617" width="28" height="10" fill="#f2f2f4"/>
+            <text x="728" y="630" font-size="22" font-weight="600" text-anchor="end">[ 1.2k ]</text>
+          </g>
+          <path d="M262 316 L760 316 L760 360 C620 400 420 430 262 520 Z" fill="#fff" opacity="0.05"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Callout pointing at the camera's shutter button (positioned in JS) -->
+      <div class="vf__tip" aria-hidden="true">
+        <span class="vf__tip-label">Press the shutter</span>
+        <svg class="vf__tip-arrow" viewBox="0 0 60 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6 C26 4 46 14 52 36"/>
+          <path d="M44 31 L52 38 L56 28"/>
+        </svg>
+      </div>
+
+      <!-- Intro copy -->
+      <div class="vf__intro">
+        <p class="vf__eyebrow">Wrangle &amp; Bloom Photography</p>
+        <h1 class="vf__title">Who's behind the lens?</h1>
+        <div class="vf__hints">
+          <span class="vf__hint">
+            <span class="vf__hint-mouse" aria-hidden="true"></span>
+            Scroll to look through the viewfinder
+          </span>
+          <button type="button" class="vf__play js-vf-autoplay">
+            <svg class="vf__play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>
+            </svg>
+            or press the shutter to play it for you
+          </button>
+          <a href="#vfCaption" class="vf__skip js-vf-skip">Skip to the reveal</a>
+        </div>
+      </div>
+
+      <!-- Through the viewfinder -->
+      <div class="vf__finder">
+        <img
+          src="Photos/sara_behind_the_lens.jpg"
+          alt="Sara MacKinley-de Jong sitting on the edge of a fountain in a sunny park, checking a shot on her camera"
+          class="vf__photo"
+          id="vfPhoto"
+          loading="eager"
+        >
+
+        <div class="vf__hud" aria-hidden="true">
+          <div class="vf__frame">
+            <div class="vf__af-grid" id="vfAfGrid"></div>
+            <span class="vf__af-active"></span>
+          </div>
+          <div class="vf__readout">
+            <span class="vf__readout-focus">●</span>
+            <span>1/250</span>
+            <span>F8</span>
+            <span class="vf__readout-meter">+ · · · <b>|</b> · · · −</span>
+            <span>ISO 100</span>
+            <span class="vf__readout-count">[<small>r</small> <span id="vfCount">42</span>]</span>
+          </div>
+        </div>
+
+        <div class="vf__shutter" id="vfShutter" aria-hidden="true"></div>
+      </div>
+
+      <!-- The photograph, revealed -->
+      <div class="vf__caption" id="vfCaption">
+        <div class="container vf__caption-inner">
+          <p class="vf__eyebrow">The photographer, for once in frame</p>
+          <h2 class="vf__caption-title">Hi, I'm Sara.</h2>
+          <p class="vf__caption-text">
+            I'm usually the one behind the camera. Below are my albums from Vietnam and Italy,
+            plus single photos you can buy as prints or downloads.
+          </p>
+          <div class="vf__actions">
+            <a href="#portfolio" class="btn vf__btn vf__btn--primary">View my photography</a>
+            <a href="contact.html?service=photography" class="btn vf__btn vf__btn--glass js-contact-trigger">Book a shoot</a>
+            <a href="about.html" class="vf__link">More about me →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Camera flash, above everything in the stage -->
+      <div class="vf__flash" id="vfFlash" aria-hidden="true"></div>
+
+    </div>
+  </section>
+
+  <!--
+    Portfolio gallery (layout inspired by a sticky "expedition index"):
+    photos stack down the middle, the active one sits inside red viewfinder
+    brackets, an index on the left and the description on the right.
+    Without JS / on small screens / with reduced motion it's a plain list.
+    Each .gl-item carries its own title, meta, text and links (read by viewfinder.js).
+  -->
+  <section class="gl" id="portfolio" aria-labelledby="glTitle">
+    <div class="gl__head">
+      <h2 class="gl__title" id="glTitle">See the world<br>through my lens</h2>
+    </div>
+
+    <div class="gl__stage" id="glStage">
+      <div class="gl__sticky">
+      <div class="gl__ruler gl__ruler--left" aria-hidden="true"><span class="gl__ruler-mark"></span></div>
+      <div class="gl__ruler gl__ruler--right" aria-hidden="true"><span class="gl__ruler-mark"></span></div>
+
+      <div class="gl__track" id="glTrack">
+
+        <article class="gl-item" id="vietnam">
+          <figure class="gl-item__frame">
+            <img src="vietnam.png" alt="Terraced fields in Vietnam" class="gl-item__img" loading="lazy">
+          </figure>
+          <div class="gl-item__body">
+            <h3 class="gl-item__title">Vietnam</h3>
+            <p class="gl-item__meta">Album</p>
+            <p class="gl-item__text">My perspective on the beauty of Moc Chau, Vietnam.</p>
+            <p class="gl-item__links"><a href="#">See album</a> <a href="#">Buy whole album</a></p>
+          </div>
+        </article>
+
+        <article class="gl-item" id="italy">
+          <figure class="gl-item__frame">
+            <img src="italy.png" alt="Gondolas moored along a canal in Venice" class="gl-item__img" loading="lazy">
+          </figure>
+          <div class="gl-item__body">
+            <h3 class="gl-item__title">Italy</h3>
+            <p class="gl-item__meta">Album</p>
+            <p class="gl-item__text">The architecture of Rome, Florence, Milan and Venice.</p>
+            <p class="gl-item__links"><a href="#">See album</a> <a href="#">Buy whole album</a></p>
+          </div>
+        </article>
+
+        <article class="gl-item" id="bridging-the-gap">
+          <figure class="gl-item__frame">
+            <img src="bridging_the_gap.png" alt="Medieval stone bridge over a green river at Besalú, Spain" class="gl-item__img" loading="lazy">
+          </figure>
+          <div class="gl-item__body">
+            <h3 class="gl-item__title">Bridging the gap</h3>
+            <p class="gl-item__meta">£2.95</p>
+            <p class="gl-item__text">The medieval Besalú Bridge in Spain, its Romanesque arches reflected in the Fluvià river below.</p>
+            <p class="gl-item__links"><a href="bridging-the-gap.html">View photo</a></p>
+          </div>
+        </article>
+
+        <article class="gl-item" id="alternative-shopping-experience">
+          <figure class="gl-item__frame">
+            <img src="alt_shopping_exp.png" alt="Black-and-white shot of a boat loaded with fruit and vegetable crates in Venice" class="gl-item__img gl-item__img--bw" loading="lazy">
+          </figure>
+          <div class="gl-item__body">
+            <h3 class="gl-item__title">Alternative shopping experience</h3>
+            <p class="gl-item__meta">£2.95</p>
+            <p class="gl-item__text">Venice's floating market boats, where locals buy fresh produce delivered to their door by water.</p>
+            <p class="gl-item__links"><a href="alt-shopping-exp.html">View photo</a></p>
+          </div>
+        </article>
+
+        <article class="gl-item" id="stop-to-smell-the-flowers">
+          <figure class="gl-item__frame">
+            <img src="bode.png" alt="Bode the dachshund sniffing a blade of grass in Cirencester" class="gl-item__img" loading="lazy">
+          </figure>
+          <div class="gl-item__body">
+            <h3 class="gl-item__title">Stop to smell the flowers</h3>
+            <p class="gl-item__meta">£2.95</p>
+            <p class="gl-item__text">Bode the dachshund, nose-deep in the wild grasses of the Cotswolds.</p>
+            <p class="gl-item__links"><a href="bode.html">View photo</a></p>
+          </div>
+        </article>
+
+        <article class="gl-item gl-item--cta" id="commission">
+          <figure class="gl-item__frame">
+            <span class="gl-item__crosshair" aria-hidden="true"></span>
+          </figure>
+          <div class="gl-item__body">
+            <h3 class="gl-item__title">Commission a shoot</h3>
+            <p class="gl-item__meta">Custom</p>
+            <p class="gl-item__text">Don't see what you're after? I take custom photography commissions.</p>
+            <p class="gl-item__links"><a href="contact.html?service=photography" class="js-contact-trigger">Get in touch</a></p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Sticky-mode index + description (built from the items above in JS) -->
+      <ol class="gl__index" id="glIndex"></ol>
+      <div class="gl__panel" id="glPanel" aria-live="polite"></div>
+      <span class="gl__brackets" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info & Terms -->
+  <section class="section info" id="info">
+    <div class="container">
+      <h2 class="info__heading reveal">Purchase Details</h2>
+      <div class="info__grid">
+
+        <div class="info-card reveal">
+          <div class="info-card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h3 class="info-card__title">Purchasing images</h3>
+          <p class="info-card__desc">All images are available in digital and physical formats. Click on any photo to view it in full resolution before purchasing.</p>
+        </div>
+
+        <div class="info-card reveal reveal--d1">
+          <div class="info-card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <h3 class="info-card__title">Individual vs Commercial Use</h3>
+          <p class="info-card__desc">All listed prices are for personal use. For commercial licensing, please <a href="contact.html?service=photography" class="info-card__link js-contact-trigger">get in touch</a>.</p>
+        </div>
+
+        <div class="info-card reveal reveal--d2">
+          <div class="info-card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h3 class="info-card__title">Terms and Conditions</h3>
+          <p class="info-card__desc">All purchases are subject to our full terms and conditions. Please review them before completing your order.</p>
+        </div>
+
+        <div class="info-card reveal reveal--d3">
+          <div class="info-card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <h3 class="info-card__title">Interesting but not quite it?</h3>
+          <p class="info-card__desc">I take custom photography commissions. <a href="contact.html?service=photography" class="info-card__link js-contact-trigger">Tell me what you have in mind</a>.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+
+        <div class="footer__brand">
+          <div class="footer__logo-block">
+            <img src="Logo/logo.png" alt="Wrangle &amp; Bloom Creative Studio" class="footer__logo-img">
+          </div>
+          <div class="footer__socials">
+            <a href="#" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" aria-label="YouTube">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 100 12.324 6.162 6.162 0 100-12.324zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405a1.441 1.441 0 11-2.882 0 1.441 1.441 0 012.882 0z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__col-title">About me</h4>
+          <ul class="footer__col-links">
+            <li><a href="about.html">Context</a></li>
+            <li><a href="about.html">My Vision</a></li>
+            <li><a href="sara-de-jong-cv-2026.pdf" download="Sara MacKinley-de Jong CV 2026.pdf">Download CV</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__col-title">Wrangle &amp; Bloom</h4>
+          <ul class="footer__col-links">
+            <li><a href="wrangle-and-bloom.html#done">What have I done</a></li>
+            <li><a href="wrangle-and-bloom.html#next">What's in the making</a></li>
+            <li><a href="wrangle-and-bloom.html#fit">Where could you fit in</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__col-title">Photography</h4>
+          <ul class="footer__col-links">
+            <li><a href="photography.html">Portfolio</a></li>
+            <li><a href="#">Terms and Conditions</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('nav__right--open');
+      navToggle.classList.toggle('nav__toggle--active', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('nav__right--open');
+        navToggle.classList.remove('nav__toggle--active');
+        navToggle.setAttribute('aria-expanded', false);
+      });
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    reveals.forEach(el => revealObserver.observe(el));
+
+  </script>
+  <script src="viewfinder.js"></script>
+  <script src="gallery.js"></script>
+
+</body>
+</html>
